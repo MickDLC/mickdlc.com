@@ -36,14 +36,14 @@ const svg = `
 
   <text x="80" y="340" font-family="JetBrains Mono, ui-monospace, monospace"
         font-size="28" fill="#9aa7c2">
-    Systems Administrator · IT Operations Engineer
+    IT Operations Engineer · Identity &amp; Access · Automation
   </text>
 
   <line x1="80" y1="400" x2="200" y2="400" stroke="#5eead4" stroke-width="3"/>
 
   <text x="80" y="460" font-family="Inter, system-ui, sans-serif"
         font-size="24" fill="#9aa7c2">
-    Linux · AWS · Okta · Active Directory · Ansible · Automation
+    Okta · IAM · SaaS · AWS · Automation · AI-assisted ops
   </text>
 
   <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="20">
