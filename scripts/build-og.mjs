@@ -48,7 +48,7 @@ const svg = `
 
   <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="20">
     <text x="80" y="560" fill="#5eead4">// mickdlc.com</text>
-    <text x="1120" y="560" text-anchor="end" fill="#9aa7c2">Kyle, TX</text>
+    <text x="1120" y="560" text-anchor="end" fill="#9aa7c2">Austin, TX</text>
   </g>
 </svg>
 `;
