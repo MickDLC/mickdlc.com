@@ -1,7 +1,16 @@
 ---
 const projects = [
   {
+    name: "Zebra label print automation",
+    context: "Work · Peddle",
+    tagline: "Cloud-generated shipping labels, printed with no one clicking Print.",
+    description:
+      "An upstream workflow creates FedEx label PDFs in the cloud, but the Zebra printers sit on the office network, which the cloud can't reach. A shared Google Drive folder is the handoff: a Mac Mini next to the printer pulls new labels with rclone on a 30-second launchd schedule, and a Bash watcher prints each one through CUPS, then archives it to printed/ or failed/ so nothing prints twice or gets lost.",
+    tech: ["Bash", "launchd", "rclone", "CUPS", "Google Drive", "macOS"],
+  },
+  {
     name: "mickdlc.com",
+    context: "Personal",
     tagline: "This site, as it ships.",
     description:
       "Astro 5 static site, source on GitHub, auto-deployed via Cloudflare Workers Static Assets on every push to main. Custom domain and email routing handled in Cloudflare. Build is reproducible from a clean clone in under 90 seconds.",
@@ -9,9 +18,11 @@ const projects = [
     href: "https://github.com/MickDLC/mickdlc.com",
     cta: "View source",
   },
-  // Add more entries below as you build them.
+  // Add more entries below as you build them. `context`, `href`, and `cta`
+  // are optional; cards without an `href` render without a link.
   // {
   //   name: "Project name",
+  //   context: "Work · Company" | "Personal",
   //   tagline: "One-line summary.",
   //   description: "What it is, the problem it solves, and what you did.",
   //   tech: ["Ansible", "AWS", "Linux"],
@@ -26,7 +37,8 @@ const projects = [
     <span class="section-label">projects</span>
     <h2>Things I've built</h2>
     <p class="muted intro">
-      Personal infrastructure and tooling I've shipped end-to-end. More repos at
+      From work automation to homelab tinkering. Work projects run on internal systems, so there's no public
+      source for those; personal repos are at
       <a href="https://github.com/MickDLC" rel="noopener noreferrer" target="_blank">github.com/MickDLC</a>.
     </p>
     <div class="project-grid">
@@ -34,6 +46,7 @@ const projects = [
         projects.map((p) => (
           <article class="card project">
             <header>
+              {p.context && <span class="context mono">{p.context}</span>}
               <h3>{p.name}</h3>
               <p class="tagline mono muted">{p.tagline}</p>
             </header>
@@ -43,9 +56,11 @@ const projects = [
                 <span class="tag">{t}</span>
               ))}
             </div>
-            <a class="link mono" href={p.href} rel="noopener noreferrer" target="_blank">
-              {p.cta} <span aria-hidden="true">→</span>
-            </a>
+            {p.href && (
+              <a class="link mono" href={p.href} rel="noopener noreferrer" target="_blank">
+                {p.cta} <span aria-hidden="true">→</span>
+              </a>
+            )}
           </article>
         ))
       }
@@ -73,6 +88,14 @@ const projects = [
 
   .project h3 {
     margin: 0;
+  }
+
+  .context {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
 
   .tagline {
